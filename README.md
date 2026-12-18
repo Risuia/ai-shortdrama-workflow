@@ -126,6 +126,16 @@
 | [`templates/预演板模板.html`](templates/预演板模板.html) | 可视预演与 R/P 标注骨架 |
 | [`scripts/ab_determinism_probe.py`](scripts/ab_determinism_probe.py) | 可控性/可复现判定探针（默认干跑） |
 | [`SKILL.md`](SKILL.md) | 可直接装进 skills 目录的技能定义 |
+| [`SHORTDRAMA-WORKBUDDY.md`](SHORTDRAMA-WORKBUDDY.md) | WorkBuddy/Codex 固定入口：先读什么、独立执行、禁止代填回读 |
+| [`research/README.md`](research/README.md) | 研究索引：按问题取用 + 公开资料清单 |
+| [`research/WorkBuddy-R16.md`](research/WorkBuddy-R16.md) | 多模型独立研究与验收：A 口径 / B 可行性 / C 平台 / D 候选 / E 历史 / F 可执行 + T1–T5 |
+| [`research/01-可控性与可复现`](research/01-可控性与可复现_深度学习_20261218.md) | 把"工作流不稳定"拆成数值不可复现 / 输入不敏感两类 |
+| [`research/02-平台封装分别验证`](research/02-平台封装分别验证_20261217.md) | 三个前端平台的封装层次与证据等级 |
+| [`research/启动任务.txt`](research/启动任务.txt) | 一次投料执行的任务文本模板 |
+
+## 共享研究与工具实测
+
+[WorkBuddy / Codex 固定入口](SHORTDRAMA-WORKBUDDY.md) · [研究索引与逐轮记录](research/README.md) · [R16 多模型研究与验收](research/WorkBuddy-R16.md)
 
 ## 许可证
 
