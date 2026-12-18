@@ -36,3 +36,7 @@
 - 不用静帧拼接冒充视频。
 - 不把官方"支持"当本机"可用"。
 - 不跳过类型判定直接开跑。
+
+## 已有研究接续
+
+仓库内优先查看[共享入口](SHORTDRAMA-WORKBUDDY.md)和[设计研究](research/README.md)，逐轮记录见[WorkBuddy-R16](research/WorkBuddy-R16.md)。独立安装时如缺附件，可在 Risuia/ai-shortdrama-workflow 的 main 分支读取。当前模型可独立执行，其他模型的结果仅在实际存在且输入一致时参与比较。
