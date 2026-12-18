@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 短剧预演板模板</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#101113;color:#eee;font:14px system-ui}
+  header{padding:16px 22px;background:#191a1d;border-bottom:1px solid #323337}
+  header h1{margin:0 0 6px;font-size:18px}
+  header p{margin:0;color:#a8acb5;font-size:13px}
+  main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .shot{background:#1c1d20;border:1px solid #323337;border-radius:10px;padding:12px}
+  .shot h2{margin:0 0 8px;font-size:15px;color:#bbf565}
+  .cell{display:grid;grid-template-columns:64px 1fr;gap:6px;padding:5px 0;border-top:1px solid #2a2b30;font-size:13px}
+  .cell b{color:#a8acb5;font-weight:500}
+  .R{color:#8ce99a}.P{color:#ff8787}.todo{color:#ffa94d}
+  img{max-width:100%;border-radius:6px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>预演板 · 每镜四格</h1>
+  <p>姿态 / 表情 / 因果 / 旁白四分量逐格标注；R=可慢跑挑片，P=须改分镜。此为骨架模板，替换占位内容即可用。</p>
+</header>
+<main>
+  <section class="shot">
+    <h2>S01　<span class="R">R</span></h2>
+    <!-- <img src="frames/s01.png" alt="首帧"> -->
+    <div class="cell"><b>姿态</b><span>起手 → 过程 → 落定（给定/未给/给错）</span></div>
+    <div class="cell"><b>表情</b><span>起点 → 终点（FLF2V 两端点，本机待验证）</span></div>
+    <div class="cell"><b>因果</b><span>承接第 __ 镜实选末态；继承/断裂</span></div>
+    <div class="cell"><b>旁白</b><span>绑定时间窗 __–__ 秒；可否决</span></div>
+    <div class="cell"><b>seed</b><span>锁 seed，禁止与镜号绑定</span></div>
+  </section>
+  <section class="shot">
+    <h2>S02　<span class="P">P</span></h2>
+    <div class="cell"><b>缺口</b><span>即兴微表情 → 表示性，须转分镜</span></div>
+    <div class="cell"><b>改造</b><span>光影位移 / 图形后期 / 首尾帧 / 剪辑切点</span></div>
+    <div class="cell"><b>状态</b><span class="todo">不进生成阶段</span></div>
+  </section>
+</main>
+</body>
+</html>
