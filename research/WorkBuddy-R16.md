@@ -5,17 +5,21 @@
 ## A 判定口径
 逐项先判质量缺口类型：R（随机性，解在模型能力内，多 seed/多步有效）还是 P（表示性，解不在能力边界，必须改条件或换引擎）。判不出标"待定"，不直接投喂模型。证据四级：本机实测 / 官方声明 / 分析者建议 / 待验证。E 级需实际导出并审片；本批无任何生成达到 E。只从当前条件表与探针输入确定参数，历史测试尺寸仅作回归。
 
-## B 本地 8GB 可行性 · 部分实测，部分官方声明
-- 5B 级（如 Wan2.2 TI2V-5B）：Q6_K 量化 + 分块 VAE 解码（VAEDecodeTiled，tile 384 / overlap 64 / temporal 64-8）在 8GB 消费卡跑 720p，当时实测通过；官方参数 `uni_pc / shift=8` 不自改。本机实测过。
-- 22B 级（如 LTX-2.5）：Python 管线需 32GB+、Desktop 需 24GB+，本机不可行。官方声明，未实测（无硬件条件）。
+## B 本地 8GB 可行性 · 部分实测，部分官方声明（详见 [04](04-开源本地模型与显存_20261218.md)）
+- 5B 级（如 Wan2.2 TI2V-5B）：Q6_K 量化 + 分块 VAE 解码（VAEDecodeTiled，tile 384 / overlap 64 / temporal 64-8）+ CPU 文本编码，在 8GB 消费卡跑 720p，当时实测通过；官方参数 `uni_pc / shift=8` 不自改。本机实测过。**口径提示**：官方 README 给的是 24GB（原版 bf16 + offload），8GB 可行靠的是量化+分块，不是原生支持。
+- 22B 级（LTX-2.5 等）：Python 管线需 32GB+，官方推荐 80GB A100/H100，本机不可行；LTX-2 社区协议年营收 <1000 万美元免费商用。官方声明，未实测。
+- HunyuanVideo 1.5（8.3B）官方 14GB（须卸载）；CogVideoX-2B 约 3.6–4GB、5B 约 6–10GB（依精度）；均未在 8GB 本机验证，标待验证。
 - FLF2V 表情端点 / IC-LoRA 结构锚定 / 插帧：工具链具备能力，但当时本机未跑通，标"待验证"，不计入可用能力。
 - 官方确定性模式 `enable_deterministic_mode()`：PR 报告代价约 1–2 秒/27 秒片，读到原文，本机未实测。
 
-## C 平台封装 · 官方资料与源码实证，未本机实测
-[火山方舟](https://www.volcengine.com/docs/82379) 裸 HTTP 异步任务接口，首帧/首尾帧/全模态参考三种互斥参数场景；开通需实名与余额门槛。读到官方文档原文，未实测生成。
-[即梦](https://jimeng.jianying.com) 资产库 + 3D 导演台 + 画布 + 故事板 + 智能预演，最贴近"本机即梦"愿景；CLI 仅会员且视频生成须先在网页完成，无公开 REST 生成 API。读到手册原文，未实测。
-[LibTV / libtv-labs 开源 Skill](https://github.com/libtv-labs/libtv-skills) MIT 许可，5 个脚本 / 4 个 OpenAPI 路径，Bearer 鉴权；README 原文"能力全在后端 Agent"，会话式编排接口。源码实证（读到结构，未实际调用）。
-三者把同一套底层生成能力包装成不同层次的前端；本批无账号、无实测、无 E 级证据。平台价格与能力随时变，引用前复核。
+## C 平台封装 · 官方资料与源码实证，未本机实测（详见 [03](03-闭源视频模型图谱_20261218.md) 与 [05](05-前端平台三类封装_20261218.md)）
+底层模型（[03]）：Seedance 2.6 / Kling4.5Preview 单次 45 秒、Veo3.1 电影级音画、Wan3.0/HappyWan 长时长多参考、Sora2 据多来源已下线——版本按周迭代，时长/价格写死即过期。长时长 ≠ 商用成熟，一致性/成本才是真指标。均官方/媒体读到，未实测。
+
+前端平台分三类（[05]）：**A 创作画布**（即梦/LibTV/可灵/TapNow，卖流程与上下文）、**B 云端 ComfyUI**（RunningHub，卖算力与计算图）、**C 推理 API**（fal.ai/Replicate，卖模型调用单位）。[火山方舟](https://www.volcengine.com/docs/82379) 裸 HTTP 异步接口属模型 API 层的国产代表。
+
+Agent 接口三件套：开源 Skill（libtv-labs/libtv-skills MIT、HM-RunningHub/OpenClaw_RH_Skills Apache-2.0、klingai-tech/skills）、CLI（即梦 dreamina、可灵 @klingai/cli-*，全 JSON 非交互）、Remote MCP（mcp.liblib.tv、mcp.fal.ai 等，OAuth）。开源 Skill 普遍禁止 Agent 自动触发视频生成，生成前须报价确认——成本红线。
+
+本批无账号、无实测、无 E 级证据。平台价格与能力随时变，口径不一致处并列保留，引用前复核。
 
 ## D 复用候选，非厂商依赖清单
 先查本地版本、授权、样例与依赖，跑通原件后再接入。视频/图像 ComfyUI、Qwen-Image、Wan2.2；量化 llama.cpp GGUF；音频 Edge TTS、ffmpeg（libx264/libass）；剪接 libav。逐项留输入、版本、输出与回读，不计入已安装能力。
